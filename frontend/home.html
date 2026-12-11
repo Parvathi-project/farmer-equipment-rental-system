@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <title>AgriRent - Farm Equipment Rental Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hind:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="logo" href="home.html">
+            <img src="images/logo.png" alt="" class="logo-img">
+            <span data-i18n="siteTitle">AgriRent</span>
+        </a>
+        <div class="header-right">
+            
+            <nav>
+                <a href="index.html" class="nav-btn" data-i18n="navLoginRegister">Login / Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+    <!-- HERO: one rental day, from morning to evening -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1 data-i18n="heroTitle">Connecting Farmers with Equipment Owners</h1>
+            <p class="hero-lead" data-i18n="heroText">Rent the right farm equipment when you need it, or earn money by renting out your own machinery to farmers nearby.</p>
+            <div class="hero-actions">
+                <a href="index.html" class="btn btn-primary" data-i18n="heroBtn">Get Started</a>
+                <a href="#how-it-works" class="btn btn-ghost">See how it works</a>
+            </div>
+            <p class="hero-rule">Every rental is for the working day. Pick the machine up in the morning and bring it back by evening.</p>
+        </div>
+
+        <div class="hero-scene">
+            <div class="arch" id="arch">
+                <div class="arch-evening" id="archEvening"></div>
+
+                <svg class="scene" viewBox="0 0 520 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A tractor drives across a ploughed field while the sun moves from morning to evening.">
+                    <defs>
+                        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#7fae62"/>
+                            <stop offset="1" stop-color="#3f6e3c"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M 60 330 A 200 200 0 0 1 460 330" fill="none" stroke="rgba(58,42,31,.38)" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+
+                    <g id="sun">
+                        <circle r="46" fill="#f4c542" opacity=".28"/>
+                        <circle r="24" fill="#f4c542"/>
+                    </g>
+
+                    <path d="M0 336 C 70 300 150 318 230 326 S 390 296 520 330 L520 380 L0 380 Z" fill="#9cc48e"/>
+                    <path d="M0 346 C 90 322 180 338 270 340 S 430 318 520 342 L520 400 L0 400 Z" fill="#86b47a"/>
+
+                    <rect x="0" y="338" width="520" height="222" fill="url(#ground)"/>
+                    <g>
+                    <g stroke="#2c5a33" stroke-width="6" opacity=".45"><line x1="192.8" y1="330" x2="-300" y2="560"/><line x1="203.6" y1="330" x2="-210" y2="560"/><line x1="214.4" y1="330" x2="-120" y2="560"/><line x1="225.2" y1="330" x2="-30" y2="560"/><line x1="236.0" y1="330" x2="60" y2="560"/><line x1="246.8" y1="330" x2="150" y2="560"/><line x1="257.6" y1="330" x2="240" y2="560"/><line x1="268.4" y1="330" x2="330" y2="560"/><line x1="279.2" y1="330" x2="420" y2="560"/><line x1="290.0" y1="330" x2="510" y2="560"/><line x1="300.8" y1="330" x2="600" y2="560"/><line x1="311.6" y1="330" x2="690" y2="560"/><line x1="322.4" y1="330" x2="780" y2="560"/></g>
+                    <g stroke="#b5d98f" stroke-width="3" opacity=".5"><line x1="198.2" y1="330" x2="-255" y2="560"/><line x1="209.0" y1="330" x2="-165" y2="560"/><line x1="219.8" y1="330" x2="-75" y2="560"/><line x1="230.6" y1="330" x2="15" y2="560"/><line x1="241.4" y1="330" x2="105" y2="560"/><line x1="252.2" y1="330" x2="195" y2="560"/><line x1="263.0" y1="330" x2="285" y2="560"/><line x1="273.8" y1="330" x2="375" y2="560"/><line x1="284.6" y1="330" x2="465" y2="560"/><line x1="295.4" y1="330" x2="555" y2="560"/><line x1="306.2" y1="330" x2="645" y2="560"/><line x1="317.0" y1="330" x2="735" y2="560"/><line x1="327.8" y1="330" x2="825" y2="560"/></g>
+                    </g>
+
+                    <g id="tractor" transform="translate(-70 470)">
+                        <ellipse cx="0" cy="3" rx="92" ry="6" fill="rgba(0,0,0,.22)"/>
+                        <rect x="-60" y="-42" width="132" height="10" rx="4" fill="#1f4a2a"/>
+                        <rect x="-62" y="-60" width="72" height="28" rx="7" fill="#2f6b3a"/>
+                        <rect x="-40" y="-84" width="6" height="26" rx="2" fill="#2a2019"/>
+                        <rect x="14" y="-90" width="52" height="48" rx="7" fill="#2f6b3a"/>
+                        <rect x="22" y="-82" width="36" height="26" rx="4" fill="#cfe3ee"/>
+                        <rect x="8" y="-98" width="64" height="9" rx="4" fill="#1f4a2a"/>
+                        <g transform="translate(-46 -19)">
+                            <g id="frontWheel">
+                                <circle r="19" fill="#2a2019"/>
+                                <circle r="11" fill="#f2d27a"/>
+                                <path d="M-11 0H11M0 -11V11" stroke="#2a2019" stroke-width="2.5"/>
+                            </g>
+                        </g>
+                        <g transform="translate(46 -34)">
+                            <g id="rearWheel">
+                                <circle r="34" fill="#2a2019"/>
+                                <circle r="20" fill="#f2d27a"/>
+                                <path d="M-20 0H20M0 -20V20M-14 -14L14 14M14 -14L-14 14" stroke="#2a2019" stroke-width="3"/>
+                                <circle r="5" fill="#2a2019"/>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+
+                <div class="chip chip-start"><strong>Morning</strong><span>Pick up</span></div>
+                <div class="chip chip-end"><strong>Evening</strong><span>Return</span></div>
+                <div class="clock" aria-hidden="true">
+                    <strong id="clockTime">Morning</strong>
+                    <span id="clockNote">Pick up the machine</span>
+                </div>
+            </div>
+            <button type="button" class="replay" id="replayBtn">Replay the day</button>
+        </div>
+    </section>
+
+    <!-- CLEAR RULES -->
+    <section class="rules" id="booking">
+        <div class="rules-text">
+            <h2>Clear rules, so nobody is surprised</h2>
+            <p>Farmers and owners both know what will happen before any money moves.</p>
+            <ul class="tick-list safety">
+                <li>Owners confirm their email with a one-time code before they can list equipment.</li>
+                <li>You pay only after the owner approves your request.</li>
+                <li>A refundable deposit is held until the equipment comes back. If the owner keeps any of it, they must write a reason.</li>
+                <li>Phone numbers and the exact location are shared only after payment.</li>
+            </ul>
+        </div>
+
+        <div class="pass" role="group" aria-label="What happens to a booking">
+            <div class="pass-top">
+                <h3>Your booking pass</h3>
+                <p>This is the journey of every booking.</p>
+            </div>
+            <div class="pass-cut"></div>
+            <ul class="tick-list pass-steps">
+                <li>The owner approves your request</li>
+                <li>You accept the agreement and pay online</li>
+                <li>You pick up the machine in the morning</li>
+                <li>You return it by evening</li>
+                <li>Your deposit comes back after a safe return</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- WHAT YOU CAN RENT -->
+    <section class="shelf">
+        <h2>Machines for every stage of the season</h2>
+        <ul class="ledger">
+            <li><span class="ledger-icon" aria-hidden="true">🚜</span><strong>Tractor</strong><span>Ploughing and hauling loads</span></li>
+            <li><span class="ledger-icon" aria-hidden="true">🧑‍🌾</span><strong>Rotavator</strong><span>Breaking soil and preparing the seedbed</span></li>
+            <li><span class="ledger-icon" aria-hidden="true">🌾</span><strong>Harvester</strong><span>Cutting and gathering the crop</span></li>
+            <li><span class="ledger-icon" aria-hidden="true">🔧</span><strong>Power Tiller</strong><span>Working small fields and gardens</span></li>
+            <li><span class="ledger-icon" aria-hidden="true">💧</span><strong>Water Pump</strong><span>Moving water to where the crop needs it</span></li>
+            <li><span class="ledger-icon" aria-hidden="true">🧴</span><strong>Sprayer</strong><span>Spraying crops evenly</span></li>
+        </ul>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="path" id="how-it-works">
+        <h2 data-i18n="howItWorksTitle">How AgriRent Works</h2>
+        <ol class="path-steps">
+            <li>
+                <span class="step-icon" aria-hidden="true">📝</span>
+                <h3 data-i18n="step1Title">Register</h3>
+                <p data-i18n="step1Text">Sign up as a Farmer (to rent equipment) or an Equipment Owner (to list your machinery).</p>
+            </li>
+            <li>
+                <span class="step-icon" aria-hidden="true">🚜</span>
+                <h3 data-i18n="step2Title">Browse or List</h3>
+                <p data-i18n="step2Text">Farmers browse available tractors, tillers, harvesters and more. Owners list their equipment with photos and pricing.</p>
+            </li>
+            <li>
+                <span class="step-icon" aria-hidden="true">📋</span>
+                <h3 data-i18n="step3Title">Request &amp; Confirm</h3>
+                <p data-i18n="step3Text">Farmers send a rental request. Owners review and confirm — simple as that.</p>
+            </li>
+            <li>
+                <span class="step-icon" aria-hidden="true">🌾</span>
+                <h3 data-i18n="step4Title">Get Farming</h3>
+                <p data-i18n="step4Text">Pick up the equipment and get your fields ready — no need to buy machinery you'll only use occasionally.</p>
+            </li>
+        </ol>
+    </section>
+
+    <!-- WHY -->
+    <section class="why">
+        <h2 data-i18n="whyTitle">Why AgriRent?</h2>
+        <div class="why-grid">
+            <div class="why-item">
+                <span class="why-icon" aria-hidden="true">💰</span>
+                <div>
+                    <h3 data-i18n="why1Title">Save Money</h3>
+                    <p data-i18n="why1Text">Farmers avoid the high upfront cost of buying expensive machinery they'd only use a few times a year.</p>
+                </div>
+            </div>
+            <div class="why-item">
+                <span class="why-icon" aria-hidden="true">📈</span>
+                <div>
+                    <h3 data-i18n="why2Title">Extra Income</h3>
+                    <p data-i18n="why2Text">Equipment owners earn money from machinery that would otherwise sit idle between seasons.</p>
+                </div>
+            </div>
+            <div class="why-item">
+                <span class="why-icon" aria-hidden="true">🤝</span>
+                <div>
+                    <h3 data-i18n="why3Title">Local Connections</h3>
+                    <p data-i18n="why3Text">Connect directly with farmers and owners in your own area.</p>
+                </div>
+            </div>
+            <div class="why-item">
+                <span class="why-icon" aria-hidden="true">📱</span>
+                <div>
+                    <h3 data-i18n="why4Title">Simple to Use</h3>
+                    <p data-i18n="why4Text">No complicated paperwork — register, browse, and request equipment in minutes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta">
+        <h2 data-i18n="ctaTitle">Ready to get started?</h2>
+        <p>Create a free account as a farmer or as an equipment owner.</p>
+        <a href="index.html" class="btn btn-gold" data-i18n="ctaBtn">Login or Create an Account</a>
+    </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">
+            <img src="images/logo.png" alt="" class="logo-img-sm">
+            <span data-i18n="siteTitle">AgriRent</span>
+        </div>
+        <p data-i18n="footerText">AgriRent — Farm Equipment Rental Platform</p>
+    </footer>
+
+    <script>
+    // The hero shows one working day: the sun and the tractor move from morning to evening.
+    (function() {
+        var sun = document.getElementById("sun");
+        var tractor = document.getElementById("tractor");
+        var rearWheel = document.getElementById("rearWheel");
+        var frontWheel = document.getElementById("frontWheel");
+        var evening = document.getElementById("archEvening");
+        var clockTime = document.getElementById("clockTime");
+        var clockNote = document.getElementById("clockNote");
+        var replayBtn = document.getElementById("replayBtn");
+
+        var CX = 260, CY = 330, R = 200;      // sun arc
+        var X_START = -70, X_TRAVEL = 470;    // tractor path
+        var DURATION = 9000;                  // one whole day, in milliseconds
+        var frameId = null;
+
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function render(t) {
+            var angle = Math.PI * (1 - t);
+            sun.setAttribute("transform", "translate(" + (CX + R * Math.cos(angle)).toFixed(1) + " " + (CY - R * Math.sin(angle)).toFixed(1) + ")");
+
+            var distance = X_TRAVEL * t;
+            tractor.setAttribute("transform", "translate(" + (X_START + distance).toFixed(1) + " 470)");
+            rearWheel.setAttribute("transform", "rotate(" + ((distance / 34) * 57.2958).toFixed(1) + ")");
+            frontWheel.setAttribute("transform", "rotate(" + ((distance / 19) * 57.2958).toFixed(1) + ")");
+
+            evening.style.opacity = (t * t * (3 - 2 * t)).toFixed(3);
+
+            if (t < 0.33) {
+                clockTime.textContent = "Morning";
+                clockNote.textContent = "Pick up the machine";
+            } else if (t < 0.72) {
+                clockTime.textContent = "Afternoon";
+                clockNote.textContent = "The machine is at work";
+            } else {
+                clockTime.textContent = "Evening";
+                clockNote.textContent = t >= 1 ? "Time to return it" : "Return it by evening";
+            }
+        }
+
+        function play() {
+            if (frameId) cancelAnimationFrame(frameId);
+            replayBtn.disabled = true;
+            var start = performance.now();
+            function frame(now) {
+                var t = Math.min((now - start) / DURATION, 1);
+                render(t);
+                if (t < 1) {
+                    frameId = requestAnimationFrame(frame);
+                } else {
+                    frameId = null;
+                    replayBtn.disabled = false;
+                }
+            }
+            render(0);
+            frameId = requestAnimationFrame(frame);
+        }
+
+        if (reduceMotion) {
+            render(0.5);
+            replayBtn.hidden = true;
+        } else {
+            render(0);
+            setTimeout(play, 700);
+            replayBtn.addEventListener("click", play);
+        }
+    })();
+    </script>
+</body>
+</html>

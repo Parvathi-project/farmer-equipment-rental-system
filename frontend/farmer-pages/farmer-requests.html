@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <title>AgriRent - My Requests</title>
+    <link rel="stylesheet" href="farmer-home.css">
+    <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.css" />
+</head>
+<body>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="../images/logo.png" alt="AgriRent" class="logo-img-sm">
+                <div>
+                    <h1>AgriRent</h1>
+                    <p>Farmer &amp; equipment bridge</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item" data-href="farmer-home.html">🏠 Home</div>
+                <div class="nav-item" data-href="farmer-profile.html">👤 Profile</div>
+                <div class="nav-item active" data-href="farmer-requests.html">📋 My Requests</div>
+                <div class="nav-item" id="logoutBtn">↩ Logout</div>
+            </nav>
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+                <div></div>
+                <div class="topbar-user">
+                    <div class="notification-wrap">
+                        <span id="notificationBell" class="bell-icon">🔔</span>
+                        <span id="notificationBadge" class="notif-badge hidden">0</span>
+                        <div id="notificationDropdown" class="notification-dropdown hidden"></div>
+                    </div>
+                    <div class="user-chip">
+                        <div class="user-avatar">👤</div>
+                        <div>
+                            <strong>Welcome, <span id="farmerName">Farmer</span></strong>
+                            <div class="user-role">Farmer</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <section class="equipment-panel">
+                    <h2>📋 My Requests</h2>
+                    <p class="hint" style="margin:6px 0 14px;">The owner's phone number appears here once your request is approved.</p>
+                    <div id="requestsList"></div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ROUTE MODAL -->
+    <div id="routeModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="routeModalTitle">Route to Equipment</h3>
+                <button id="closeRouteModal" class="modal-close">✕</button>
+            </div>
+            <div id="routeMap" class="route-map"></div>
+            <div class="route-scroll-area">
+                <div id="routeInfo" class="route-info"></div>
+                <div id="routeDirections" class="directions-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.js"></script>
+    <script src="../js/mapbox-config.js"></script>
+    <script src="farmer-common.js"></script>
+    <script src="farmer-route.js"></script>
+    <script src="farmer-requests.js"></script>
+</body>
+</html>

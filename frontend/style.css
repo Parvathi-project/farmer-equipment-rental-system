@@ -1,0 +1,240 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #d4f4dd 0%, #e8f8ec 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.hidden { display: none !important; }
+
+.main-container {
+    width: 100%;
+    max-width: 620px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 100, 0, 0.15);
+    padding: 45px 55px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.logo-img { height: 34px; width: auto; object-fit: contain; }
+
+.brand-name { font-size: 22px; font-weight: 800; color: #1e5f2e; letter-spacing: 0.5px; }
+
+.screen h2 { font-size: 28px; color: #1e5f2e; margin-bottom: 8px; text-align: center; font-weight: 700; }
+.subtitle { text-align: center; color: #666; margin-bottom: 35px; font-size: 15px; }
+
+.user-options { display: flex; gap: 20px; }
+
+.user-card {
+    flex: 1;
+    border: 2px solid #e0e0e0;
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.user-card:hover { border-color: #2d7a3e; box-shadow: 0 8px 20px rgba(45, 122, 62, 0.15); transform: translateY(-4px); }
+
+.user-icon { font-size: 42px; margin-bottom: 15px; }
+.user-card h3 { color: #1e5f2e; font-size: 18px; margin-bottom: 10px; }
+.user-card p { color: #777; font-size: 13px; line-height: 1.5; margin-bottom: 20px; min-height: 55px; }
+
+.user-card button {
+    width: 100%;
+    padding: 12px;
+    background: #2d7a3e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.user-card button:hover { background: #1e5f2e; }
+
+.auth-header { text-align: center; margin-bottom: 30px; }
+.small-icon { font-size: 36px; margin-bottom: 8px; }
+.auth-header h2 { font-size: 24px; margin-bottom: 5px; }
+.auth-header p { color: #777; font-size: 14px; }
+
+.auth-form h3 { color: #1e5f2e; font-size: 18px; margin-bottom: 24px; text-align: center; }
+.auth-form { display: flex; flex-direction: column; }
+
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 7px; }
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.input-group select {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #2d7a3e;
+    box-shadow: 0 0 0 3px rgba(45, 122, 62, 0.1);
+}
+
+.hint { font-size: 11px; color: #888; margin-top: 6px; line-height: 1.4; }
+
+.captcha-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#farmerCaptchaCanvas, #ownerCaptchaCanvas {
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    background: #f3f8f4;
+}
+
+.refresh-btn {
+    background: #2d7a3e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.refresh-btn:hover { background: #1e5f2e; }
+
+.row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.forgot-link {
+    color: #2d7a3e;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.forgot-link:hover { text-decoration: underline; }
+
+.password-box {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.password-box:focus-within { border-color: #2d7a3e; box-shadow: 0 0 0 3px rgba(45, 122, 62, 0.1); }
+.password-box input { flex: 1; border: none; padding: 13px 14px; font-size: 14px; }
+.password-box input:focus { outline: none; box-shadow: none; }
+
+.password-box button {
+    background: none;
+    border: none;
+    color: #2d7a3e;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.main-button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #2d7a3e, #1e5f2e);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.main-button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(30, 95, 46, 0.3); }
+.main-button:active { transform: translateY(0); }
+
+.message { text-align: center; font-size: 13px; font-weight: 600; margin-top: 16px; min-height: 18px; }
+.message.success { color: #1e7e34; }
+.message.error { color: #c0392b; }
+
+.switch { text-align: center; font-size: 13px; color: #777; margin-top: 20px; }
+.switch button { background: none; border: none; color: #2d7a3e; font-weight: 700; cursor: pointer; font-size: 13px; }
+.switch button:hover { text-decoration: underline; }
+
+.language-switcher {
+    padding: 8px 12px;
+    border: 1.5px solid #ddd;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    background: white;
+    cursor: pointer;
+}
+
+.language-switcher:focus { outline: none; border-color: #2d7a3e; }
+
+@media (max-width: 700px) {
+    .main-container { padding: 35px 25px; }
+    .user-options { flex-direction: column; }
+}
+
+.logo-img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-img {
+    height: 34px;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+    display: block;
+}

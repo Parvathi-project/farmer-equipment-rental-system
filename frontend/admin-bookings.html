@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <title>AgriRent - Admin: Bookings</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-brand">
+                <img src="images/logo.png" alt="AgriRent">
+                <div>
+                    <h1>AgriRent</h1>
+                    <p>Admin Panel</p>
+                </div>
+            </div>
+            <nav class="admin-nav">
+                <a href="admin-farmers.html">👨‍🌾 Farmers</a>
+                <a href="admin-owners.html">🚜 Owners</a>
+                <a href="admin-bookings.html" class="active">📋 Bookings</a>
+                <a href="admin-categories.html">🗂️ Categories</a>
+                <a class="logout-link" id="logoutBtn">↩ Logout</a>
+            </nav>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <h2>📋 Bookings</h2>
+                <p>See which equipment is rented, for which farmer, and from which owner, with payment and deposit status. Owners decide every request, so nothing needs admin approval.</p>
+            </header>
+
+            <main class="admin-content">
+
+                <section class="admin-panel" style="margin-bottom:20px;">
+                    <h2 style="font-size:16px; margin-bottom:14px;">🚜 Rented Equipment (paid bookings)</h2>
+                    <div id="rentedContainer">Loading...</div>
+                </section>
+
+                <section class="admin-panel">
+                    <h2 style="font-size:16px; margin-bottom:14px;">📜 All Bookings (full history)</h2>
+                    <div id="allBookingsContainer">Loading...</div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+    const API_BASE = "http://localhost:5000";
+    const adminToken = localStorage.getItem("adminToken");
+
+    if (!adminToken) {
+        window.location.href = "admin-login.html";
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", function() {
+        localStorage.removeItem("adminToken");
+        window.location.href = "admin-login.html";
+    });
+
+    function esc(value) {
+        return String(value == null ? "" : value)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function friendlyStatus(b) {
+        if (b.status === 'pending') return { label: "Awaiting Owner", cls: "req-pending" };
+        if (b.status === 'rejected') return { label: "Rejected by Owner", cls: "req-rejected" };
+        if (b.payment_status === 'paid') return { label: "Paid", cls: "req-approved" };
+        if (b.payment_status === 'expired') return { label: "Payment time over", cls: "req-rejected" };
+        return { label: "Approved - awaiting payment", cls: "req-pending" };
+    }
+
+    function rupees(n) {
+        return "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    }
+
+    // Money column: what was paid and what happened to the deposit
+    function paymentCell(b) {
+        if (b.payment_status !== 'paid') return '<span style="color:#888;">Not paid</span>';
+
+        const deposit = Number(b.deposit_amount);
+        const refunded = Number(b.deposit_refund_amount || 0);
+        const kept = Math.round((deposit - refunded) * 100) / 100;
+
+        let depositText = "Deposit " + rupees(deposit) + " held";
+        if (b.deposit_status === 'refunded') depositText = "Deposit " + rupees(deposit) + " refunded";
+        if (b.deposit_status === 'partly_kept') depositText = "Deposit: " + rupees(kept) + " kept, " + rupees(refunded) + " refunded";
+        if (b.deposit_status === 'kept') depositText = "Deposit " + rupees(deposit) + " kept by owner";
+
+        const reason = b.deposit_note
+            ? '<br><span style="color:#888;font-size:11.5px;">Reason: ' + esc(b.deposit_note) + '</span>'
+            : '';
+
+        return '<strong>' + rupees(b.total_amount) + '</strong><br><span style="color:#888;font-size:11.5px;">Rent ' +
+            rupees(b.rent_amount) + '</span><br><span style="font-size:11.5px;">' + depositText + '</span>' + reason;
+    }
+
+    function verifiedBadge(isVerified) {
+        return isVerified
+            ? `<span class="verified-badge verified-yes">Verified</span>`
+            : `<span class="verified-badge verified-no">Not Verified</span>`;
+    }
+
+    function personCell(name, phone, isVerified) {
+        return `${esc(name)} ${verifiedBadge(isVerified)}<br><span style="color:#888;font-size:11.5px;">${esc(phone)}</span>`;
+    }
+
+    function equipmentCell(b) {
+        return `<strong>${esc(b.equipment_name)}</strong><br><span style="color:#888;font-size:11.5px;">${esc(b.category)} — ₹${esc(b.price_per_day)}/day</span>`;
+    }
+
+    // Every rental day runs between these hours
+    const RENTAL_HOURS = "8:00 AM to 6:00 PM";
+
+    function dateRangeText(b) {
+        return b.start_date && b.end_date
+            ? `${esc(b.start_date)} to ${esc(b.end_date)} (${b.total_days} day${b.total_days > 1 ? 's' : ''})<br><span style="color:#888;font-size:11.5px;">Daily ${RENTAL_HOURS}</span>`
+            : '-';
+    }
+
+    async function loadBookings() {
+        const rentedContainer = document.getElementById("rentedContainer");
+        const allContainer = document.getElementById("allBookingsContainer");
+
+        try {
+            const response = await fetch(`${API_BASE}/api/admin/bookings`, {
+                headers: { "Authorization": "Bearer " + adminToken }
+            });
+            const data = await response.json();
+
+            if (response.status === 401 || response.status === 403) {
+                localStorage.removeItem("adminToken");
+                window.location.href = "admin-login.html";
+                return;
+            }
+
+            if (!response.ok || !data.bookings) {
+                rentedContainer.innerHTML = `<p class="empty-state">Could not load bookings.</p>`;
+                allContainer.innerHTML = `<p class="empty-state">Could not load bookings.</p>`;
+                return;
+            }
+
+            // ----- Rented equipment (owner approved) -----
+            const rented = data.bookings.filter(function(b) { return b.status === 'approved' && b.payment_status === 'paid'; });
+
+            if (rented.length === 0) {
+                rentedContainer.innerHTML = `<p class="empty-state">No equipment is rented right now.</p>`;
+            } else {
+                let html = `<table class="admin-table"><thead><tr>
+                    <th>Equipment</th><th>Rented By (Farmer)</th><th>Owner</th><th>Dates</th><th>Payment</th>
+                </tr></thead><tbody>`;
+                rented.forEach(function(b) {
+                    html += `<tr>
+                        <td>${equipmentCell(b)}</td>
+                        <td>${personCell(b.farmer_name, b.farmer_phone, b.farmer_verified)}</td>
+                        <td>${personCell(b.owner_name, b.owner_phone, b.owner_verified)}</td>
+                        <td>${dateRangeText(b)}</td>
+                        <td>${paymentCell(b)}</td>
+                    </tr>`;
+                });
+                html += `</tbody></table>`;
+                rentedContainer.innerHTML = html;
+            }
+
+            // ----- Full history -----
+            if (data.bookings.length === 0) {
+                allContainer.innerHTML = `<p class="empty-state">No bookings yet.</p>`;
+                return;
+            }
+
+            let allHtml = `<table class="admin-table"><thead><tr>
+                <th>Equipment</th><th>Farmer</th><th>Owner</th><th>Dates</th><th>Status</th><th>Payment</th><th>Requested On</th>
+            </tr></thead><tbody>`;
+            data.bookings.forEach(function(b) {
+                const statusInfo = friendlyStatus(b);
+                allHtml += `<tr>
+                    <td>${equipmentCell(b)}</td>
+                    <td>${personCell(b.farmer_name, b.farmer_phone, b.farmer_verified)}</td>
+                    <td>${personCell(b.owner_name, b.owner_phone, b.owner_verified)}</td>
+                    <td>${dateRangeText(b)}</td>
+                    <td><span class="req-status ${statusInfo.cls}">${statusInfo.label}</span></td>
+                    <td>${paymentCell(b)}</td>
+                    <td>${new Date(b.requested_at).toLocaleString()}</td>
+                </tr>`;
+            });
+            allHtml += `</tbody></table>`;
+            allContainer.innerHTML = allHtml;
+
+        } catch (err) {
+            rentedContainer.innerHTML = `<p class="empty-state">Could not load bookings.</p>`;
+            allContainer.innerHTML = `<p class="empty-state">Could not load bookings.</p>`;
+        }
+    }
+
+    loadBookings();
+    </script>
+</body>
+</html>

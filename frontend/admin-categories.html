@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <title>AgriRent - Admin: Categories</title>
+    <link rel="stylesheet" href="admin.css">
+    <style>
+        .cat-form { display: flex; gap: 10px; flex-wrap: wrap; }
+        .cat-form input {
+            flex: 1; min-width: 220px; padding: 10px 12px;
+            border: 1px solid #cfd8cf; border-radius: 8px; font-size: 14px;
+        }
+        .cat-form button {
+            padding: 10px 22px; border: none; border-radius: 8px;
+            background: #1e5f2e; color: #fff; font-weight: 600; cursor: pointer;
+        }
+        .cat-form button:hover { background: #174b24; }
+        .cat-message { min-height: 20px; font-size: 13px; margin: 10px 0 0; }
+        .cat-message.ok { color: #1e5f2e; }
+        .cat-message.err { color: #b3261e; }
+        .cat-delete {
+            padding: 6px 14px; border: none; border-radius: 6px;
+            background: #fde8e4; color: #b3261e; font-weight: 600; cursor: pointer;
+        }
+        .cat-delete:hover { background: #f9d0c8; }
+        .cat-delete:disabled { opacity: 0.5; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-brand">
+                <img src="images/logo.png" alt="AgriRent">
+                <div>
+                    <h1>AgriRent</h1>
+                    <p>Admin Panel</p>
+                </div>
+            </div>
+            <nav class="admin-nav">
+                <a href="admin-farmers.html">👨‍🌾 Farmers</a>
+                <a href="admin-owners.html">🚜 Owners</a>
+                <a href="admin-bookings.html">📋 Bookings</a>
+                <a href="admin-categories.html" class="active">🗂️ Categories</a>
+                <a class="logout-link" id="logoutBtn">↩ Logout</a>
+            </nav>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <h2>🗂️ Equipment Categories</h2>
+                <p>Add new equipment categories here. Owners see every category in the "Select category" list when they add equipment.</p>
+            </header>
+
+            <main class="admin-content">
+
+                <section class="admin-panel" style="margin-bottom:20px;">
+                    <h2 style="font-size:16px; margin-bottom:14px;">➕ Add New Category</h2>
+                    <form id="addCategoryForm" class="cat-form">
+                        <input type="text" id="categoryName" maxlength="100" placeholder="Enter category name (e.g. Seed Drill)" required>
+                        <button type="submit">Add Category</button>
+                    </form>
+                    <p id="categoryMessage" class="cat-message"></p>
+                </section>
+
+                <section class="admin-panel">
+                    <h2 style="font-size:16px; margin-bottom:14px;">📋 All Categories</h2>
+                    <div id="categoriesContainer">Loading...</div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+    const API_BASE = "http://localhost:5000";
+    const adminToken = localStorage.getItem("adminToken");
+
+    if (!adminToken) {
+        window.location.href = "admin-login.html";
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", function() {
+        localStorage.removeItem("adminToken");
+        window.location.href = "admin-login.html";
+    });
+
+    function esc(value) {
+        return String(value == null ? "" : value)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function authFail() {
+        localStorage.removeItem("adminToken");
+        window.location.href = "admin-login.html";
+    }
+
+    function showMessage(text, ok) {
+        const el = document.getElementById("categoryMessage");
+        el.textContent = text;
+        el.className = "cat-message " + (ok ? "ok" : "err");
+    }
+
+    async function loadCategories() {
+        const container = document.getElementById("categoriesContainer");
+        try {
+            const response = await fetch(`${API_BASE}/api/admin/categories`, {
+                headers: { "Authorization": "Bearer " + adminToken }
+            });
+            const data = await response.json();
+
+            if (response.status === 401 || response.status === 403) {
+                authFail();
+                return;
+            }
+
+            if (!response.ok || !data.categories) {
+                container.innerHTML = `<p class="empty-state">Could not load categories.</p>`;
+                return;
+            }
+
+            if (data.categories.length === 0) {
+                container.innerHTML = `<p class="empty-state">No categories yet. Add the first one above.</p>`;
+                return;
+            }
+
+            let html = `<table class="admin-table"><thead><tr>
+                <th>Category</th><th>Equipment Using It</th><th>Added On</th><th>Action</th>
+            </tr></thead><tbody>`;
+
+            data.categories.forEach(function(c) {
+                const inUse = Number(c.equipment_count) > 0;
+                const deleteBtn = inUse
+                    ? `<button class="cat-delete" disabled title="Used by existing equipment, so it cannot be deleted">Delete</button>`
+                    : `<button class="cat-delete" data-id="${esc(c.id)}" data-name="${esc(c.name)}">Delete</button>`;
+
+                html += `<tr>
+                    <td><strong>${esc(c.name)}</strong></td>
+                    <td>${esc(c.equipment_count)}</td>
+                    <td>${new Date(c.created_at).toLocaleDateString()}</td>
+                    <td>${deleteBtn}</td>
+                </tr>`;
+            });
+
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+        } catch (err) {
+            container.innerHTML = `<p class="empty-state">Could not load categories.</p>`;
+        }
+    }
+
+    // ---------- Add a category ----------
+    document.getElementById("addCategoryForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const input = document.getElementById("categoryName");
+        const name = input.value.trim();
+
+        if (name.length < 2) {
+            showMessage("Please enter a category name (at least 2 characters).", false);
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE}/api/admin/categories`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + adminToken
+                },
+                body: JSON.stringify({ name: name })
+            });
+            const data = await response.json();
+
+            if (response.status === 401 || response.status === 403) {
+                authFail();
+                return;
+            }
+            if (!response.ok) {
+                showMessage(data.error || "Could not add category.", false);
+                return;
+            }
+
+            input.value = "";
+            showMessage('"' + name + '" added. Owners will now see it in their category list.', true);
+            loadCategories();
+        } catch (err) {
+            showMessage("Could not reach the server.", false);
+        }
+    });
+
+    // ---------- Delete a category ----------
+    document.getElementById("categoriesContainer").addEventListener("click", async function(e) {
+        const btn = e.target.closest(".cat-delete");
+        if (!btn || btn.disabled) return;
+
+        const id = btn.getAttribute("data-id");
+        const name = btn.getAttribute("data-name");
+        if (!confirm('Delete the category "' + name + '"?')) return;
+
+        try {
+            const response = await fetch(`${API_BASE}/api/admin/categories/${id}`, {
+                method: "DELETE",
+                headers: { "Authorization": "Bearer " + adminToken }
+            });
+            const data = await response.json();
+
+            if (response.status === 401 || response.status === 403) {
+                authFail();
+                return;
+            }
+            if (!response.ok) {
+                showMessage(data.error || "Could not delete category.", false);
+                return;
+            }
+
+            showMessage('"' + name + '" deleted.', true);
+            loadCategories();
+        } catch (err) {
+            showMessage("Could not reach the server.", false);
+        }
+    });
+
+    loadCategories();
+    </script>
+</body>
+</html>

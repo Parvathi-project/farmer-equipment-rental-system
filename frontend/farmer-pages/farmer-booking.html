@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <title>AgriRent - Booking &amp; Payment</title>
+    <link rel="stylesheet" href="farmer-home.css">
+    <style>
+        .bk-box { border: 1px solid #e3ece3; border-radius: 10px; padding: 16px; margin-bottom: 16px; background: #fbfdfb; }
+        .bk-title { font-size: 17px; font-weight: 700; color: #16401f; }
+        .bk-sub { font-size: 13px; color: #666; margin-top: 4px; line-height: 1.5; }
+        .bk-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; border-bottom: 1px solid #eef3ee; }
+        .bk-row:last-of-type { border-bottom: none; }
+        .bk-total { font-size: 16px; color: #1e5f2e; border-top: 2px solid #d7e6d7; margin-top: 4px; padding-top: 12px; }
+        .bk-note { font-size: 12px; color: #8a6d1a; margin-top: 10px; }
+        .bk-warning { background: #fff7e0; border: 1px solid #f0d98a; color: #6b5314; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; line-height: 1.55; margin-bottom: 16px; }
+        .bk-agreement { border: 1px solid #e3ece3; border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; max-height: 280px; overflow-y: auto; background: white; }
+        .bk-agreement h3 { font-size: 15px; color: #16401f; margin-bottom: 10px; }
+        .bk-agreement ol { padding-left: 20px; font-size: 13px; color: #444; line-height: 1.65; }
+        .bk-agreement li { margin-bottom: 8px; }
+        .bk-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 600; color: #222; margin-bottom: 6px; cursor: pointer; }
+        .bk-check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; cursor: pointer; }
+        .bk-done { text-align: center; padding: 30px 10px; color: #1e5f2e; font-weight: 600; }
+        .bk-link { display: inline-block; margin-top: 12px; color: #1e5f2e; font-weight: 700; text-decoration: underline; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="../images/logo.png" alt="AgriRent" class="logo-img-sm">
+                <div>
+                    <h1>AgriRent</h1>
+                    <p>Farmer &amp; equipment bridge</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item" data-href="farmer-home.html">🏠 Home</div>
+                <div class="nav-item" data-href="farmer-profile.html">👤 Profile</div>
+                <div class="nav-item active" data-href="farmer-requests.html">📋 My Requests</div>
+                <div class="nav-item" id="logoutBtn">↩ Logout</div>
+            </nav>
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+                <div></div>
+                <div class="topbar-user">
+                    <div class="notification-wrap">
+                        <span id="notificationBell" class="bell-icon">🔔</span>
+                        <span id="notificationBadge" class="notif-badge hidden">0</span>
+                        <div id="notificationDropdown" class="notification-dropdown hidden"></div>
+                    </div>
+                    <div class="user-chip">
+                        <div class="user-avatar">👤</div>
+                        <div>
+                            <strong>Welcome, <span id="farmerName">Farmer</span></strong>
+                            <div class="user-role">Farmer</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <section class="equipment-panel">
+                    <h2>🧾 Booking &amp; Payment</h2>
+
+                    <p id="bookingLoading" class="empty-state">Loading your booking...</p>
+                    <p id="bookingError" class="empty-state hidden"></p>
+
+                    <div id="bookingDone" class="bk-done hidden"></div>
+
+                    <div id="bookingContent" class="hidden" style="margin-top:14px;">
+
+                        <div class="bk-box">
+                            <div class="bk-title" id="bkEquipment"></div>
+                            <div class="bk-sub" id="bkDates"></div>
+                        </div>
+
+                        <div class="bk-box">
+                            <div class="bk-row"><span id="bkRentLabel">Rent</span><strong id="bkRent"></strong></div>
+                            <div class="bk-row"><span id="bkDepositLabel">Security deposit (refundable)</span><strong id="bkDeposit"></strong></div>
+                            <div class="bk-row bk-total"><span>Total to pay</span><strong id="bkTotal"></strong></div>
+                            <p class="bk-note" id="bkPayBy"></p>
+                        </div>
+
+                        <div class="bk-warning">
+                            ⚠️ <strong>Before you take the equipment,</strong> check its condition carefully with the owner.
+                            If it is already damaged or something is not working, tell the owner <strong>before pickup</strong>.
+                            You are responsible only for damage that happens during your rental period,
+                            not for damage that was already there before you took it.
+                        </div>
+
+                        <div class="bk-agreement">
+                            <h3>Rental Agreement</h3>
+                            <ol>
+                                <li><strong>Timing.</strong> The rental runs every day from <span class="rental-hours">8:00 AM to 6:00 PM</span>. You must return the equipment to the owner by the evening of the last day of your booking.</li>
+                                <li><strong>Check before pickup.</strong> Before you take the equipment, check its condition with the owner. If you find any damage or problem, tell the owner before you take it.</li>
+                                <li><strong>Damage during the rental.</strong> You pay only for damage that happens during the rental period, from the time you take the equipment until you return it. You do not pay for damage that was already there before pickup.</li>
+                                <li><strong>Cost of damage.</strong> If the equipment is damaged during the rental period, you will pay the full cost of repair or replacement.</li>
+                                <li><strong>Security deposit.</strong> The deposit is held until you return the equipment. After the return, the owner will either refund the full deposit, or keep all or part of it for damage or a late return. If the owner keeps any amount, the owner must give you a written reason.</li>
+                                <li><strong>If the damage costs more than the deposit,</strong> you must pay the remaining amount to the owner directly.</li>
+                                <li><strong>Refund time.</strong> A refund goes back to the payment method you used and usually takes 5 to 7 working days.</li>
+                            </ol>
+                        </div>
+
+                        <label class="bk-check">
+                            <input type="checkbox" id="agreeBox">
+                            <span>I have read the warning and the rental agreement, and I agree to them.</span>
+                        </label>
+
+                        <button type="button" id="payBtn" class="save-btn" disabled>Pay</button>
+                        <p id="payMessage" class="message"></p>
+                    </div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="farmer-common.js"></script>
+    <script src="farmer-booking.js"></script>
+</body>
+</html>

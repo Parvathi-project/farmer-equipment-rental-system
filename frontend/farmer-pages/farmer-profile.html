@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <title>AgriRent - My Profile</title>
+    <link rel="stylesheet" href="farmer-home.css">
+</head>
+<body>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="../images/logo.png" alt="AgriRent" class="logo-img-sm">
+                <div>
+                    <h1>AgriRent</h1>
+                    <p>Farmer &amp; equipment bridge</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item" data-href="farmer-home.html">🏠 Home</div>
+                <div class="nav-item active" data-href="farmer-profile.html">👤 Profile</div>
+                <div class="nav-item" data-href="farmer-requests.html">📋 My Requests</div>
+                <div class="nav-item" id="logoutBtn">↩ Logout</div>
+            </nav>
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+                <div></div>
+                <div class="topbar-user">
+                    <div class="notification-wrap">
+                        <span id="notificationBell" class="bell-icon">🔔</span>
+                        <span id="notificationBadge" class="notif-badge hidden">0</span>
+                        <div id="notificationDropdown" class="notification-dropdown hidden"></div>
+                    </div>
+                    <div class="user-chip">
+                        <div class="user-avatar">👤</div>
+                        <div>
+                            <strong>Welcome, <span id="farmerName">Farmer</span></strong>
+                            <div class="user-role">Farmer</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <section class="equipment-panel profile-panel">
+                    <div class="profile-header-row">
+                        <h2>👤 My Profile</h2>
+                        <button id="editProfileBtn" class="edit-profile-btn">✏️ Edit</button>
+                    </div>
+
+                    <div id="profileDisplay" class="profile-grid">
+                        <div class="profile-field"><span>Name</span><strong id="pName">-</strong></div>
+                        <div class="profile-field"><span>Phone</span><strong id="pPhone">-</strong></div>
+                        <div class="profile-field"><span>Email</span><strong id="pEmail">-</strong></div>
+                        <div class="profile-field"><span>District</span><strong id="pDistrict">-</strong></div>
+                        <div class="profile-field"><span>Taluk</span><strong id="pTaluk">-</strong></div>
+                        <div class="profile-field"><span>Village</span><strong id="pVillage">-</strong></div>
+                        <div class="profile-field"><span>Account Type</span><strong id="pType">-</strong></div>
+                    </div>
+
+                    <form id="editProfileForm" class="profile-edit-form hidden">
+                        <div class="profile-edit-grid">
+                            <div>
+                                <label>Name</label>
+                                <input type="text" id="editName" required>
+                            </div>
+                            <div>
+                                <label>Phone</label>
+                                <input type="tel" id="editPhone" required>
+                            </div>
+                            <div>
+                                <label>District</label>
+                                <input type="text" id="editDistrict">
+                            </div>
+                            <div>
+                                <label>Taluk</label>
+                                <input type="text" id="editTaluk">
+                            </div>
+                            <div>
+                                <label>Village</label>
+                                <input type="text" id="editVillage">
+                            </div>
+                        </div>
+                        <div class="profile-edit-actions">
+                            <button type="submit" class="save-btn">Save Changes</button>
+                            <button type="button" id="cancelEditBtn" class="cancel-btn">Cancel</button>
+                        </div>
+                        <p id="editProfileMessage" class="message"></p>
+                    </form>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="farmer-common.js"></script>
+    <script src="farmer-profile.js"></script>
+</body>
+</html>

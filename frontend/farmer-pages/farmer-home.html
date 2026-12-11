@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <title>AgriRent - Farmer Dashboard</title>
+    <link rel="stylesheet" href="farmer-home.css">
+</head>
+<body>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="../images/logo.png" alt="AgriRent" class="logo-img-sm">
+                <div>
+                    <h1>AgriRent</h1>
+                    <p>Farmer &amp; equipment bridge</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-href="farmer-home.html">🏠 Home</div>
+                <div class="nav-item" data-href="farmer-profile.html">👤 Profile</div>
+                <div class="nav-item" data-href="farmer-requests.html">📋 My Requests</div>
+                <div class="nav-item" id="logoutBtn">↩ Logout</div>
+            </nav>
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+                <div></div>
+                <div class="topbar-user">
+                    <div class="notification-wrap">
+                        <span id="notificationBell" class="bell-icon">🔔</span>
+                        <span id="notificationBadge" class="notif-badge hidden">0</span>
+                        <div id="notificationDropdown" class="notification-dropdown hidden"></div>
+                    </div>
+                    <div class="user-chip">
+                        <div class="user-avatar">👤</div>
+                        <div>
+                            <strong>Welcome, <span id="farmerName">Farmer</span></strong>
+                            <div class="user-role">Farmer</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <section class="hero-banner">
+                    <h2>Find the right equipment for your farm</h2>
+                    <p>Browse tractors, harvesters and more listed by equipment owners near you.</p>
+                </section>
+
+                <section class="equipment-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>🚜 Available Equipment for Rent</h2>
+                            <p>Equipment currently listed and available across all owners.</p>
+                        </div>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" id="farmerSearchInput" placeholder="Search equipment by name or category...">
+                    </div>
+
+                    <div class="equipment-grid" id="equipmentGrid"></div>
+
+                    <p class="empty-state hidden" id="emptyState">
+                        No equipment is available for rent right now. Check back later.
+                    </p>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- BOOKING MODAL: calendar date selection + OTP confirmation -->
+    <div id="bookingModal" class="modal-overlay hidden">
+        <div class="modal-box booking-box">
+            <div class="modal-header">
+                <h3 id="bookingModalTitle">Request Equipment</h3>
+                <button id="closeBookingModal" class="modal-close">✕</button>
+            </div>
+
+            <div class="booking-body">
+                <div id="bookingStepDates">
+                    <div class="calendar-header">
+                        <button type="button" id="calPrevBtn" class="cal-nav-btn">‹</button>
+                        <span id="calMonthLabel" class="cal-month-label"></span>
+                        <button type="button" id="calNextBtn" class="cal-nav-btn">›</button>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                    </div>
+                    <div id="calendarGrid" class="calendar-grid"></div>
+
+                    <div class="booking-summary">
+                        <div id="selectedDatesText">Select a start date, then an end date.</div>
+                        <div id="totalDaysText" class="total-days-text"></div>
+                    </div>
+
+                    <button type="button" id="continueToOtpBtn" class="save-btn" disabled>Continue</button>
+                    <p id="bookingDateMessage" class="message"></p>
+                </div>
+
+                <div id="bookingStepOtp" class="hidden">
+                    <p class="map-hint">Confirm this request by entering the verification code sent to your email.</p>
+                    <div id="bookingSummaryRecap" class="booking-recap"></div>
+
+                    <button type="button" id="sendBookingOtpBtn" class="loc-btn secondary" style="width:100%;">📧 Send verification code to my email</button>
+
+                    <div id="bookingOtpInputRow" class="hidden" style="margin-top:10px;">
+                        <label>Enter the 6-digit code sent to your email</label>
+                        <input type="text" id="bookingOtpInput" maxlength="6" placeholder="000000">
+                        <div style="display:flex; gap:8px; margin-top:8px;">
+                            <button type="button" id="verifyBookingOtpBtn" class="loc-btn" style="flex:1;">Verify &amp; Send Request</button>
+                            <button type="button" id="resendBookingOtpBtn" class="loc-btn secondary" style="flex:1;">🔁 Resend</button>
+                        </div>
+                        <p id="bookingOtpTimerText" class="hint" style="margin-top:6px;"></p>
+                    </div>
+                    <p id="bookingOtpMessage" class="message"></p>
+
+                    <button type="button" id="backToDatesBtn" class="cancel-btn" style="margin-top:10px;">← Back to dates</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="farmer-common.js"></script>
+    <script src="farmer-home.js"></script>
+</body>
+</html>

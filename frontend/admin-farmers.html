@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <title>AgriRent - Admin: Farmers</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-brand">
+                <img src="images/logo.png" alt="AgriRent">
+                <div>
+                    <h1>AgriRent</h1>
+                    <p>Admin Panel</p>
+                </div>
+            </div>
+            <nav class="admin-nav">
+                <a href="admin-farmers.html" class="active">👨‍🌾 Farmers</a>
+                <a href="admin-owners.html">🚜 Owners</a>
+                <a href="admin-bookings.html">📋 Bookings</a>
+                <a href="admin-categories.html">🗂️ Categories</a>
+                <a class="logout-link" id="logoutBtn">↩ Logout</a>
+            </nav>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <h2>👨‍🌾 Registered Farmers</h2>
+                <p>All farmer accounts, and whether they've completed OTP verification while booking.</p>
+            </header>
+
+            <main class="admin-content">
+                <section class="admin-panel">
+                    <div id="farmersContainer">Loading...</div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+    const API_BASE = "http://localhost:5000";
+    const adminToken = localStorage.getItem("adminToken");
+
+    if (!adminToken) {
+        window.location.href = "admin-login.html";
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", function() {
+        localStorage.removeItem("adminToken");
+        window.location.href = "admin-login.html";
+    });
+
+    async function loadFarmers() {
+        const container = document.getElementById("farmersContainer");
+        try {
+            const response = await fetch(`${API_BASE}/api/admin/farmers`, {
+                headers: { "Authorization": "Bearer " + adminToken }
+            });
+            const data = await response.json();
+
+            if (response.status === 401 || response.status === 403) {
+                localStorage.removeItem("adminToken");
+                window.location.href = "admin-login.html";
+                return;
+            }
+
+            if (!response.ok || data.farmers.length === 0) {
+                container.innerHTML = `<p class="empty-state">No farmers registered yet.</p>`;
+                return;
+            }
+
+            let html = `<table class="admin-table"><thead><tr>
+                <th>Name</th><th>Phone</th><th>Email</th><th>District</th><th>Taluk</th><th>Village</th><th>Registered</th><th>Verified</th>
+            </tr></thead><tbody>`;
+
+            data.farmers.forEach(function(f) {
+                const date = new Date(f.created_at).toLocaleDateString();
+                const verifiedBadge = f.is_verified
+                    ? `<span class="verified-badge verified-yes">Verified</span>`
+                    : `<span class="verified-badge verified-no">Not Verified</span>`;
+
+                html += `<tr>
+                    <td>${f.name}</td>
+                    <td>${f.phone}</td>
+                    <td>${f.email}</td>
+                    <td>${f.district || '-'}</td>
+                    <td>${f.taluk || '-'}</td>
+                    <td>${f.village || '-'}</td>
+                    <td>${date}</td>
+                    <td>${verifiedBadge}</td>
+                </tr>`;
+            });
+
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+        } catch (err) {
+            container.innerHTML = `<p class="empty-state">Could not load farmers.</p>`;
+        }
+    }
+
+    loadFarmers();
+    </script>
+</body>
+</html>

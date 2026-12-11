@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <title>AgriRent - Owner Dashboard</title>
+    <link rel="stylesheet" href="owner-home.css">
+    <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.css" />
+</head>
+<body>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="../images/logo.png" alt="AgriRent" class="logo-img-sm">
+                <div>
+                    <h1>AgriRent</h1>
+                    <p>Farmer &amp; equipment bridge</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-href="owner-home.html">🏠 Home</div>
+                <div class="nav-item" data-href="owner-profile.html">👤 Profile</div>
+                <div class="nav-item" data-href="owner-requests.html">📋 Rental Requests</div>
+                <div class="nav-item" id="logoutBtn">↩ Logout</div>
+            </nav>
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+                <div></div>
+                <div class="topbar-user">
+                    <div class="notification-wrap">
+                        <span id="notificationBell" class="bell-icon">🔔</span>
+                        <span id="notificationBadge" class="notif-badge hidden">0</span>
+                        <div id="notificationDropdown" class="notification-dropdown hidden"></div>
+                    </div>
+                    <div class="user-chip">
+                        <div class="user-avatar">👤</div>
+                        <div>
+                            <strong>Welcome, <span id="ownerName">Owner</span></strong>
+                            <div class="user-role">Owner</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <section id="homeView" class="view">
+
+                    <section class="hero-banner">
+                        <h2>Welcome, <span id="ownerNameHero">Owner</span>!</h2>
+                        <p>Manage your equipment, view rental requests and grow your business with AgriRent.</p>
+                    </section>
+
+                    <section class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-icon">🚜</div>
+                            <div>
+                                <div class="stat-number" id="statTotal">0</div>
+                                <div class="stat-label">Total Equipment</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div>
+                                <div class="stat-number" id="statAvailable">0</div>
+                                <div class="stat-label">Available</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏸️</div>
+                            <div>
+                                <div class="stat-number" id="statUnavailable">0</div>
+                                <div class="stat-label">Not Available</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="body-columns">
+
+                        <section class="equipment-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h2>🚜 My Equipment</h2>
+                                    <p>View, manage and update your listed equipment.</p>
+                                </div>
+                            </div>
+
+                            <div class="search-bar">
+                                <input type="text" id="ownerSearchInput" placeholder="Search your equipment by name or category...">
+                            </div>
+
+                            <div class="equipment-grid" id="equipmentGrid"></div>
+
+                            <p class="empty-state hidden" id="emptyState">
+                                You haven't added any equipment yet. Use the form to add your first one.
+                            </p>
+                        </section>
+
+                        <aside class="add-panel">
+                            <h2>➕ Add New Equipment</h2>
+                            <p class="add-sub">Upload a photo and provide details about your equipment.</p>
+
+                            <form id="addEquipmentForm">
+
+                                <div class="upload-box" id="uploadBox">
+                                    <input type="file" id="equipImage" accept="image/png, image/jpeg, image/webp" hidden>
+                                    <div id="uploadPrompt">
+                                        <span class="upload-icon">☁️</span>
+                                        <p>Upload Equipment Photo</p>
+                                        <span class="upload-hint">Click to upload (JPG, PNG - Max 5MB)</span>
+                                    </div>
+                                    <img id="imagePreview" class="hidden" alt="Preview">
+                                </div>
+
+                                <label>Equipment Name *</label>
+                                <input type="text" id="equipName" placeholder="Enter equipment name" required>
+
+                                <label>Category *</label>
+                                <!-- The category list is loaded from the admin-managed list (see script at the bottom) -->
+                                <select id="equipCategory" required>
+                                    <option value="">Loading categories...</option>
+                                </select>
+
+                                <label>Rental Price (per day) *</label>
+                                <input type="number" id="equipPrice" placeholder="Enter price" min="0" step="any" required>
+
+                                <!-- Availability and operator are no longer asked. New equipment starts as Available;
+                                     the owner can change availability with the button on the equipment card. -->
+                                <input type="hidden" id="equipAvailability" value="Available">
+                                <input type="hidden" id="equipOperator" value="Without Operator">
+
+                                <!-- Email OTP verification: required once, before the first equipment can be added -->
+                                <div id="verificationSection" class="otp-box">
+                                    <p class="map-hint">Email verification required before you can add equipment.</p>
+                                    <button type="button" id="sendOtpBtn" class="loc-btn secondary" style="width:100%;">📧 Send verification code to my email</button>
+
+                                    <div id="otpInputRow" class="hidden" style="margin-top:10px;">
+                                        <label>Enter the 6-digit code sent to your email</label>
+                                        <input type="text" id="otpInput" maxlength="6" placeholder="000000">
+                                        <div style="display:flex; gap:8px; margin-top:8px;">
+                                            <button type="button" id="verifyOtpBtn" class="loc-btn" style="flex:1;">Verify Code</button>
+                                            <button type="button" id="resendOtpBtn" class="loc-btn secondary" style="flex:1;">🔁 Resend OTP</button>
+                                        </div>
+                                        <p id="otpTimerText" class="hint" style="margin-top:6px;"></p>
+                                    </div>
+                                    <p id="otpMessage" class="message"></p>
+                                </div>
+                                <p id="verifiedNotice" class="hint hidden" style="color:#1e5f2e; font-weight:600;">✅ Email already verified. You can add equipment freely.</p>
+
+                                <label>Equipment Location *</label>
+                                <p class="map-hint">Search the place, or click the map. Drag the pin to adjust.</p>
+
+                                <div class="loc-search-wrap">
+                                    <input type="text" id="locSearchInput" placeholder="Type village, town or area name..." autocomplete="off">
+                                    <div class="loc-btn-row">
+                                        <button type="button" id="locSearchBtn" class="loc-btn">🔍 Search</button>
+                                        <!-- IP location button removed from view (kept hidden so owner-home.js does not break) -->
+                                        <button type="button" id="useIpBtn" class="loc-btn secondary" style="display:none;">🌐 Use IP Location</button>
+                                    </div>
+                                    <div id="locSuggestions" class="loc-suggestions hidden"></div>
+                                </div>
+
+                                <p class="loc-status" id="equipLocStatus">📍 Finding your approximate area...</p>
+
+                                <div id="addEquipMap" class="location-map"></div>
+                                <div class="coord-display" id="coordDisplay">No location selected</div>
+                                <input type="hidden" id="equipLatitude">
+                                <input type="hidden" id="equipLongitude">
+
+                                <button type="submit" class="save-btn">⬆ Save Equipment</button>
+                                <p id="addMessage" class="message"></p>
+                            </form>
+                        </aside>
+
+                    </div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.js"></script>
+    <script src="../js/mapbox-config.js"></script>
+    <script src="owner-common.js"></script>
+    <script src="owner-home.js"></script>
+
+    <!-- Loads the admin-managed categories into the dropdown and stops the price going below 0 -->
+    <script>
+    (function () {
+        // ----- Category dropdown (filled from the admin's category list) -----
+        var select = document.getElementById('equipCategory');
+        if (select) {
+            fetch('http://localhost:5000/api/equipment/categories')
+                .then(function (res) { return res.json(); })
+                .then(function (data) {
+                    var list = (data && data.categories) || [];
+                    select.innerHTML = '';
+
+                    var first = document.createElement('option');
+                    first.value = '';
+                    first.textContent = 'Select category';
+                    select.appendChild(first);
+
+                    list.forEach(function (c) {
+                        var opt = document.createElement('option');
+                        opt.value = c.name;
+                        opt.textContent = c.name;
+                        select.appendChild(opt);
+                    });
+                })
+                .catch(function () {
+                    select.innerHTML = '<option value="">Could not load categories</option>';
+                });
+        }
+
+        // ----- Rental price: never below 0 -----
+        var price = document.getElementById('equipPrice');
+        if (price) {
+            price.addEventListener('keydown', function (e) {
+                if (e.key === '-' || e.key === '+' || e.key === 'e' || e.key === 'E') {
+                    e.preventDefault();
+                }
+            });
+            price.addEventListener('input', function () {
+                if (price.value !== '' && Number(price.value) < 0) {
+                    price.value = 0;
+                }
+            });
+        }
+    })();
+    </script>
+</body>
+</html>

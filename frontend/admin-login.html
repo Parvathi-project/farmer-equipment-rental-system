@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <title>AgriRent - Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="screen">
+            <div class="brand-row">
+                <img src="images/logo.png" alt="AgriRent" class="logo-img">
+                <span class="brand-name">AgriRent Admin</span>
+            </div>
+            <h2>Admin Login</h2>
+            <p class="subtitle">Restricted access</p>
+
+            <form id="adminLoginForm" class="auth-form" style="display:flex;">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="adminEmail" placeholder="Admin email" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPassword" placeholder="Admin password" required>
+                </div>
+                <button type="submit" class="main-button">Login</button>
+                <p id="adminLoginMessage" class="message"></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById("adminLoginForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const email = document.getElementById("adminEmail").value.trim();
+        const password = document.getElementById("adminPassword").value;
+        const message = document.getElementById("adminLoginMessage");
+
+        try {
+            const response = await fetch("/api/admin/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await response.json();
+
+            if (!response.ok) {
+                message.textContent = data.error || "Login failed.";
+                message.className = "message error";
+                return;
+            }
+
+            localStorage.setItem("adminToken", data.token);
+            window.location.href = "admin-farmers.html";
+        } catch (err) {
+            message.textContent = "Server error. Please try again.";
+            message.className = "message error";
+        }
+    });
+    </script>
+</body>
+</html>

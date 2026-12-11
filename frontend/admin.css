@@ -1,0 +1,201 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html, body { height: 100%; overflow: hidden; }
+
+body { background: #f4f9f4; }
+
+.hidden { display: none !important; }
+
+.admin-shell { display: flex; height: 100vh; }
+
+.admin-sidebar {
+    width: 230px;
+    background: white;
+    border-right: 1px solid #eee;
+    padding: 20px 16px;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.admin-sidebar-brand {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.admin-sidebar-brand img { height: 32px; width: auto; }
+.admin-sidebar-brand h1 { font-size: 16px; color: #1e5f2e; }
+.admin-sidebar-brand p { font-size: 10px; color: #888; }
+
+.admin-nav a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #444;
+    text-decoration: none;
+    margin-bottom: 4px;
+}
+
+.admin-nav a.active {
+    background: #1e5f2e;
+    color: white;
+    font-weight: 600;
+}
+
+.admin-nav a:hover:not(.active) { background: #f0f7f0; }
+
+.admin-nav .logout-link { color: #a64b2a; cursor: pointer; }
+
+.admin-main {
+    flex: 1;
+    margin-left: 230px;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.admin-topbar {
+    background: white;
+    padding: 16px 32px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.admin-topbar h2 { font-size: 18px; color: #222; }
+.admin-topbar p { font-size: 12px; color: #888; margin-top: 2px; }
+
+.admin-content { padding: 24px 32px; }
+
+.admin-panel {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #eee;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.admin-table th {
+    text-align: left;
+    padding: 10px 12px;
+    background: #f7faf7;
+    color: #555;
+    font-weight: 700;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f2f2f2;
+    color: #333;
+}
+
+.admin-table tr:last-child td { border-bottom: none; }
+
+.empty-state { text-align: center; color: #999; padding: 30px 0; font-size: 13px; }
+
+.verified-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 10px;
+}
+
+.verified-yes { background: #eaf7eb; color: #1e5f2e; }
+.verified-no { background: #fff3cd; color: #8a6d1a; }
+
+.req-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 10px;
+    text-transform: capitalize;
+}
+
+.req-pending { background: #fff3cd; color: #8a6d1a; }
+.req-approved { background: #eaf7eb; color: #1e5f2e; }
+.req-rejected { background: #fbeae3; color: #a64b2a; }
+
+.approve-btn, .reject-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+.approve-btn { background: #1e5f2e; color: white; }
+.reject-btn { background: #eee; color: #a64b2a; }
+
+.equip-photo-sm {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+@media (max-width: 900px) {
+    .admin-shell { flex-direction: column; height: auto; overflow: auto; }
+    html, body { overflow: auto; }
+    .admin-sidebar { position: relative; width: 100%; height: auto; }
+    .admin-main { margin-left: 0; height: auto; overflow: visible; }
+    .admin-table { display: block; overflow-x: auto; }
+}
+
+.approve-btn, .reject-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+.approve-btn { background: #1e5f2e; color: white; }
+.reject-btn { background: #eee; color: #a64b2a; }
+
+.approve-btn, .reject-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+.approve-btn { background: #1e5f2e; color: white; }
+.reject-btn { background: #eee; color: #a64b2a; }
+.approve-btn, .reject-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+.approve-btn { background: #1e5f2e; color: white; }
+.reject-btn { background: #eee; color: #a64b2a; }

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <title>AgriRent - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+
+        <div style="text-align:right; margin-bottom:10px;">
+         
+        </div>
+
+        <div id="userSelection" class="screen">
+            <div class="brand-row">
+                <img src="images/logo.png" alt="AgriRent" class="logo-img">
+                <span class="brand-name" data-i18n="siteTitle">AgriRent</span>
+            </div>
+            <h2 data-i18n="welcomeTitle">Welcome to AgriRent</h2>
+            <p class="subtitle" data-i18n="selectAccountType">Select your account type</p>
+
+            <div class="user-options">
+                <div class="user-card" onclick="selectUserType('farmer')">
+                    <div class="user-icon">👨‍🌾</div>
+                    <h3 data-i18n="farmerCard">Farmer</h3>
+                    <p data-i18n="farmerCardText">Rent farming equipment for your agricultural needs.</p>
+                    <button data-i18n="farmerCardBtn">Continue as Farmer</button>
+                </div>
+
+                <div class="user-card" onclick="selectUserType('owner')">
+                    <div class="user-icon">🚜</div>
+                    <h3 data-i18n="ownerCard">Equipment Owner</h3>
+                    <p data-i18n="ownerCardText">List your equipment and earn by renting it out.</p>
+                    <button data-i18n="ownerCardBtn">Continue as Owner</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="farmerAuth" class="screen hidden">
+            <div class="auth-header">
+                <div class="small-icon">👨‍🌾</div>
+                <h2 data-i18n="farmerAuthTitle">Farmer Account</h2>
+                <p data-i18n="farmerAuthSub">Rent equipment for your farm</p>
+            </div>
+
+            <form id="farmerLogin" class="auth-form">
+                <h3 data-i18n="farmerLoginTitle">Farmer Login</h3>
+                <div class="input-group">
+                    <label data-i18n="emailLabel">Email</label>
+                    <input type="email" id="farmerLoginEmail" data-i18n-placeholder="emailPlaceholder" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label data-i18n="passwordLabel">Password</label>
+                    <div class="password-box">
+                        <input type="password" id="farmerLoginPassword" data-i18n-placeholder="passwordPlaceholder" placeholder="Enter your password" required>
+                        <button type="button" onclick="togglePassword('farmerLoginPassword', this)">Show</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label data-i18n="captchaLabel">Captcha</label>
+                    <div class="captcha-row">
+                        <canvas id="farmerCaptchaCanvas" width="160" height="48"></canvas>
+                        <button type="button" class="refresh-btn" onclick="generateCaptcha('farmerCaptchaCanvas')">🔄</button>
+                    </div>
+                    <input type="text" id="farmerCaptchaInput" data-i18n-placeholder="captchaPlaceholder" placeholder="Enter the code above" required maxlength="6">
+                </div>
+
+                <div class="row-between">
+                    <span></span>
+                    <a href="forgot-password.html" class="forgot-link" data-i18n="forgotPasswordLink">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="main-button" data-i18n="loginBtnFarmer">Login as Farmer</button>
+                <p id="farmerLoginMessage" class="message"></p>
+                <p class="switch"><span data-i18n="noFarmerAccount">Don't have a farmer account?</span> <button type="button" onclick="showFarmerRegister()" data-i18n="registerLink">Register</button></p>
+            </form>
+
+            <form id="farmerRegister" class="auth-form hidden">
+                <h3 data-i18n="farmerRegTitle">Farmer Registration</h3>
+                <div class="input-group">
+                    <label data-i18n="fullNameLabel">Full Name</label>
+                    <input type="text" id="farmerName" data-i18n-placeholder="namePlaceholder" placeholder="Enter your name" required>
+                </div>
+                <div class="input-group">
+                    <label data-i18n="phoneLabel">Phone Number</label>
+                    <input type="tel" id="farmerPhone" data-i18n-placeholder="phonePlaceholder" placeholder="Enter phone number" required
+                           inputmode="numeric" maxlength="10" minlength="10" pattern="[6-9][0-9]{9}"
+                           title="Enter a 10-digit mobile number starting with 6, 7, 8 or 9"
+                           oninput="this.value = this.value.replace(/\D/g, '').replace(/^[0-5]+/, '').slice(0, 10)">
+                </div>
+                <div class="input-group">
+                    <label data-i18n="emailLabel">Email</label>
+                    <input type="email" id="farmerRegisterEmail" data-i18n-placeholder="emailPlaceholder" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label data-i18n="districtLabel">District</label>
+                    <select id="farmerDistrict" required>
+                        <option value="" data-i18n="selectDistrictOpt">Select district</option>
+                    </select>
+                    <input type="text" id="farmerDistrictOther" class="hidden" data-i18n-placeholder="typeDistrictPlaceholder" placeholder="Type your district name" style="margin-top:8px;">
+                </div>
+                <div class="input-group">
+                    <label data-i18n="talukLabel">Taluk</label>
+                    <select id="farmerTaluk" required>
+                        <option value="" data-i18n="selectTalukFirstOpt">Select district first</option>
+                    </select>
+                    <input type="text" id="farmerTalukOther" class="hidden" data-i18n-placeholder="typeTalukPlaceholder" placeholder="Type your taluk name" style="margin-top:8px;">
+                </div>
+                <div class="input-group">
+                    <label id="farmerCityLabel">City / Area</label>
+                    <input type="text" id="farmerVillage" placeholder="Enter your city or area (for example JP Nagar)" required>
+                </div>
+                <div class="input-group">
+                    <label data-i18n="passwordLabel">Password</label>
+                    <div class="password-box">
+                        <input type="password" id="farmerRegisterPassword" data-i18n-placeholder="createPasswordPlaceholder" placeholder="Create password" required>
+                        <button type="button" onclick="togglePassword('farmerRegisterPassword', this)">Show</button>
+                    </div>
+                    <p class="hint" data-i18n="passwordHint">Min 8 characters, with uppercase, lowercase, number, and special character</p>
+                </div>
+                <div class="input-group">
+                    <label data-i18n="confirmPasswordLabel">Confirm Password</label>
+                    <div class="password-box">
+                        <input type="password" id="farmerConfirmPassword" data-i18n-placeholder="confirmPasswordPlaceholder" placeholder="Confirm password" required>
+                        <button type="button" onclick="togglePassword('farmerConfirmPassword', this)">Show</button>
+                    </div>
+                </div>
+                <button type="submit" class="main-button" data-i18n="createFarmerBtn">Create Farmer Account</button>
+                <p id="farmerRegisterMessage" class="message"></p>
+                <p class="switch"><span data-i18n="alreadyHaveAccount">Already have an account?</span> <button type="button" onclick="showFarmerLogin()" data-i18n="loginLink">Login</button></p>
+            </form>
+        </div>
+
+        <div id="ownerAuth" class="screen hidden">
+            <div class="auth-header">
+                <div class="small-icon">🚜</div>
+                <h2 data-i18n="ownerAuthTitle">Equipment Owner</h2>
+                <p data-i18n="ownerAuthSub">Rent out your agricultural equipment</p>
+            </div>
+
+            <form id="ownerLogin" class="auth-form">
+                <h3 data-i18n="ownerLoginTitle">Owner Login</h3>
+                <div class="input-group">
+                    <label data-i18n="emailLabel">Email</label>
+                    <input type="email" id="ownerLoginEmail" data-i18n-placeholder="emailPlaceholder" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label data-i18n="passwordLabel">Password</label>
+                    <div class="password-box">
+                        <input type="password" id="ownerLoginPassword" data-i18n-placeholder="passwordPlaceholder" placeholder="Enter your password" required>
+                        <button type="button" onclick="togglePassword('ownerLoginPassword', this)">Show</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label data-i18n="captchaLabel">Captcha</label>
+                    <div class="captcha-row">
+                        <canvas id="ownerCaptchaCanvas" width="160" height="48"></canvas>
+                        <button type="button" class="refresh-btn" onclick="generateCaptcha('ownerCaptchaCanvas')">🔄</button>
+                    </div>
+                    <input type="text" id="ownerCaptchaInput" data-i18n-placeholder="captchaPlaceholder" placeholder="Enter the code above" required maxlength="6">
+                </div>
+
+                <div class="row-between">
+                    <span></span>
+                    <a href="forgot-password.html" class="forgot-link" data-i18n="forgotPasswordLink">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="main-button" data-i18n="loginBtnOwner">Login as Owner</button>
+                <p id="ownerLoginMessage" class="message"></p>
+                <p class="switch"><span data-i18n="noOwnerAccount">Don't have an owner account?</span> <button type="button" onclick="showOwnerRegister()" data-i18n="registerLink">Register</button></p>
+            </form>
+
+            <form id="ownerRegister" class="auth-form hidden">
+                <h3 data-i18n="ownerRegTitle">Equipment Owner Registration</h3>
+                <div class="input-group">
+                    <label data-i18n="fullNameLabel">Full Name</label>
+                    <input type="text" id="ownerName" data-i18n-placeholder="namePlaceholder" placeholder="Enter your name" required>
+                </div>
+                <div class="input-group">
+                    <label data-i18n="phoneLabel">Phone Number</label>
+                    <input type="tel" id="ownerPhone" data-i18n-placeholder="phonePlaceholder" placeholder="Enter phone number" required
+                           inputmode="numeric" maxlength="10" minlength="10" pattern="[6-9][0-9]{9}"
+                           title="Enter a 10-digit mobile number starting with 6, 7, 8 or 9"
+                           oninput="this.value = this.value.replace(/\D/g, '').replace(/^[0-5]+/, '').slice(0, 10)">
+                </div>
+                <div class="input-group">
+                    <label data-i18n="emailLabel">Email</label>
+                    <input type="email" id="ownerRegisterEmail" data-i18n-placeholder="emailPlaceholder" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label data-i18n="districtLabel">District</label>
+                    <select id="ownerDistrict" required>
+                        <option value="" data-i18n="selectDistrictOpt">Select district</option>
+                    </select>
+                    <input type="text" id="ownerDistrictOther" class="hidden" data-i18n-placeholder="typeDistrictPlaceholder" placeholder="Type your district name" style="margin-top:8px;">
+                </div>
+                <div class="input-group">
+                    <label data-i18n="talukLabel">Taluk</label>
+                    <select id="ownerTaluk" required>
+                        <option value="" data-i18n="selectTalukFirstOpt">Select district first</option>
+                    </select>
+                    <input type="text" id="ownerTalukOther" class="hidden" data-i18n-placeholder="typeTalukPlaceholder" placeholder="Type your taluk name" style="margin-top:8px;">
+                </div>
+                <div class="input-group">
+                     <label id="ownerCityLabel">City / Area</label>
+                     <input type="text" id="ownerVillage" placeholder="Enter your city or area (for example JP Nagar)" required>
+                </div>
+                <div class="input-group">
+                    <label data-i18n="passwordLabel">Password</label>
+                    <div class="password-box">
+                        <input type="password" id="ownerRegisterPassword" data-i18n-placeholder="createPasswordPlaceholder" placeholder="Create password" required>
+                        <button type="button" onclick="togglePassword('ownerRegisterPassword', this)">Show</button>
+                    </div>
+                    <p class="hint" data-i18n="passwordHint">Min 8 characters, with uppercase, lowercase, number, and special character</p>
+                </div>
+                <div class="input-group">
+                    <label data-i18n="confirmPasswordLabel">Confirm Password</label>
+                    <div class="password-box">
+                        <input type="password" id="ownerConfirmPassword" data-i18n-placeholder="confirmPasswordPlaceholder" placeholder="Confirm password" required>
+                        <button type="button" onclick="togglePassword('ownerConfirmPassword', this)">Show</button>
+                    </div>
+                </div>
+                <button type="submit" class="main-button" data-i18n="createOwnerBtn">Create Owner Account</button>
+                <p id="ownerRegisterMessage" class="message"></p>
+                <p class="switch"><span data-i18n="alreadyHaveAccount">Already have an account?</span> <button type="button" onclick="showOwnerLogin()" data-i18n="loginLink">Login</button></p>
+            </form>
+        </div>
+
+    </div>
+
+    
+    
+    <script src="script.js"></script>
+</body>
+</html>
